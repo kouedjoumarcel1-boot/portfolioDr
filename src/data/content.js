@@ -28,9 +28,9 @@ export const content = {
       location: "Yaoundé, Cameroun",
       email: "gatcho.modeste@yahoo.fr",
       phone: "+237 675 81 12 77",
-      whatsapp: "237675811277",
+      whatsapp: "237775811244",
       linkedin: "https://www.linkedin.com/in/modeste-gatcho-ngouze-5b729b63",
-      cv: "/CV_Gatcho_Ngouze_Modeste_Nov_2026",
+      cv: "/public/CV_Gatcho_Ngouze_Modeste_Nov_2026.pdf",
     },
     ctas: {
       services: "Découvrir mes services",
