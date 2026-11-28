@@ -82,14 +82,19 @@ export default function Home() {
         <div className="grid md:grid-cols-3 gap-6">
           {t.pillars.map((e, i) => (
             <Reveal key={e.title} delay={i * 120}>
-              <div className="h-full p-6 rounded-xl border border-slate-200 bg-white hover:shadow-lg hover:-translate-y-1 transition">
-                <div className="w-12 h-12 rounded-lg bg-sante-500/10 text-sante-600 flex items-center justify-center">
-                  <ExpertiseIcon name={e.icon} />
+              <div className="h-full overflow-hidden rounded-xl border border-slate-200 bg-white hover:shadow-lg hover:-translate-y-1 transition">
+                <img
+                  src={e.image}
+                  alt={e.title}
+                  loading="lazy"
+                  className="w-full h-48 object-cover"
+                />
+                <div className="p-6">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-sante-600">
+                    {e.tag}
+                  </p>
+                  <h3 className="mt-1 font-semibold text-marine-900">{e.title}</h3>
                 </div>
-                <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-sante-600">
-                  {e.tag}
-                </p>
-                <h3 className="mt-1 font-semibold text-marine-900">{e.title}</h3>
               </div>
             </Reveal>
           ))}

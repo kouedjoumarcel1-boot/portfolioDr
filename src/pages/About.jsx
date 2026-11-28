@@ -14,7 +14,7 @@ export default function About() {
         <img
           src={p.photo}
           alt={p.name}
-          className="w-full max-w-xs mx-auto md:mx-0 rounded-2xl shadow-lg object-cover"
+          className="w-full max-w-xs mx-auto md:mx-0 rounded-xl shadow-lg object-cover"
         />
         <div className="md:col-span-2">
           <h2 className="text-2xl font-bold text-marine-900">{p.name}</h2>

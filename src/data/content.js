@@ -1,3 +1,8 @@
+const pillarImages = [
+  "/images/image_expertise1.png",
+  "/images/image_expertise2.png",
+  "/images/image_expertise3.png",
+]
 export const content = {
   fr: {
     nav: {
@@ -44,10 +49,11 @@ export const content = {
       { value: "390+", label: "Professionnels formés avec mon appui aux outils OMS et à la CIM-11" },
     ],
     pillars: [
-      { icon: "wallet", title: "Économie et financement de la santé", tag: "Expertise principale" },
-      { icon: "network", title: "Renforcement des systèmes de santé", tag: "Expertise complémentaire" },
-      { icon: "smartphone", title: "Information sanitaire et santé numérique", tag: "Expertise complémentaire" },
+      { image: pillarImages[0], title: "Économie et financement de la santé", tag: "Expertise principale" },
+      { image: pillarImages[1], title: "Renforcement des systèmes de santé", tag: "Expertise complémentaire" },
+      { image: pillarImages[2], title: "Information sanitaire et santé numérique", tag: "Expertise complémentaire" },
     ],
+
     crossSkills: [
       "Analyse des politiques publiques",
       "Évaluation",
@@ -219,9 +225,9 @@ export const content = {
       { value: "390+", label: "Professionals trained with my support on WHO tools and ICD-11" },
     ],
     pillars: [
-      { icon: "wallet", title: "Health economics and financing", tag: "Core expertise" },
-      { icon: "network", title: "Health systems strengthening", tag: "Complementary expertise" },
-      { icon: "smartphone", title: "Health information and digital health", tag: "Complementary expertise" },
+      { image: pillarImages[0], title: "Health economics and financing", tag: "Core expertise" },
+      { image: pillarImages[1], title: "Health systems strengthening", tag: "Complementary expertise" },
+      { image: pillarImages[2], title: "Health information and digital health", tag: "Complementary expertise" },
     ],
     crossSkills: [
       "Public policy analysis",
