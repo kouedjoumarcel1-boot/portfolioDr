@@ -24,13 +24,13 @@ export const content = {
       subtitle: "Consultant indépendant",
       shortBio:
         "J’accompagne l’analyse du financement de la santé, de l’exécution budgétaire et de l’efficience des programmes, ainsi que la formulation de recommandations pour les décideurs. Mon expérience associe la gestion des services de santé, l’appui technique aux institutions nationales et les travaux analytiques menés à l’OMS au Cameroun. Mon expérience comprend également la gouvernance de l’information sanitaire et la santé numérique.",
-      photo: "https://placehold.co/600x700/12305a/ffffff?text=Photo",
+      photo: "/images/Homme2.jfif",
       location: "Yaoundé, Cameroun",
       email: "gatcho.modeste@yahoo.fr",
       phone: "+237 675 81 12 77",
       whatsapp: "237675811277",
       linkedin: "https://www.linkedin.com/in/modeste-gatcho-ngouze-5b729b63",
-      cv: "/CV-Modeste-Gatcho-Ngouze.pdf",
+      cv: "/CV_Gatcho_Ngouze_Modeste_Nov_2026",
     },
     ctas: {
       services: "Découvrir mes services",
