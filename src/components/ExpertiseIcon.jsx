@@ -1,10 +1,20 @@
-import { Wallet, ShieldCheck, Users, Landmark } from 'lucide-react'
+import {
+  Wallet, Calculator, HeartPulse, Landmark, Network,
+  Activity, Scale, Users, Smartphone, Wrench, ShieldCheck,
+} from 'lucide-react'
 
 const icons = {
   wallet: Wallet,
-  shield: ShieldCheck,
-  users: Users,
+  calculator: Calculator,
+  heart: HeartPulse,
   landmark: Landmark,
+  network: Network,
+  activity: Activity,
+  scale: Scale,
+  users: Users,
+  smartphone: Smartphone,
+  wrench: Wrench,
+  shield: ShieldCheck,
 }
 
 export default function ExpertiseIcon({ name, className = 'w-6 h-6' }) {

@@ -1,49 +1,26 @@
 import { useState } from 'react'
-import { Mail, Phone, MessageCircle, Globe, Send, CheckCircle2, AlertCircle } from 'lucide-react'
+import {
+  Mail, Phone, MessageCircle, Globe, MapPin, Send, Download,
+  CheckCircle2, AlertCircle,
+} from 'lucide-react'
 import { useLang } from '../context/LanguageContext'
 import PageHeader from '../components/PageHeader'
 
-// ⚠️ Remplace par ton adresse Formspree
-const FORM_ENDPOINT = 'https://formspree.io/f/VOTRE_ID'
+const FORM_ENDPOINT = `https://formspree.io/f/${import.meta.env.VITE_FORMSPREE_ID}`
 
 export default function Contact() {
-  const { t, lang } = useLang()
+  const { t } = useLang()
   const p = t.profile
+  const c = t.contact
+  const f = c.form
   const [status, setStatus] = useState('idle') // idle | sending | success | error
-
-  const L = {
-    fr: {
-      subtitle: 'Une question, un projet, une demande de collaboration ? Écrivez-moi.',
-      name: 'Nom complet',
-      email: 'Adresse e-mail',
-      subject: 'Objet',
-      message: 'Votre message',
-      send: 'Envoyer le message',
-      sending: 'Envoi en cours…',
-      success: 'Merci ! Votre message a bien été envoyé. Je vous répondrai rapidement.',
-      error: 'Une erreur est survenue. Veuillez réessayer ou me contacter directement par e-mail.',
-      infoTitle: 'Coordonnées',
-    },
-    en: {
-      subtitle: 'A question, a project, a collaboration request? Write to me.',
-      name: 'Full name',
-      email: 'Email address',
-      subject: 'Subject',
-      message: 'Your message',
-      send: 'Send message',
-      sending: 'Sending…',
-      success: 'Thank you! Your message has been sent. I will get back to you shortly.',
-      error: 'Something went wrong. Please try again or contact me directly by email.',
-      infoTitle: 'Contact details',
-    },
-  }[lang]
 
   const handleSubmit = async (e) => {
     e.preventDefault()
     const form = e.target
     const data = new FormData(form)
 
-    // Champ piège anti-spam : un humain ne le remplit jamais
+    // Champ piège anti-spam
     if (data.get('website')) return
 
     setStatus('sending')
@@ -66,36 +43,60 @@ export default function Contact() {
 
   const inputClass =
     'w-full rounded-lg border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-sante-500 focus:border-sante-500'
+  const labelClass = 'block text-sm font-medium text-marine-900 mb-1'
 
   const infos = [
+    { icon: MapPin, label: p.location },
     { icon: Mail, label: p.email, href: `mailto:${p.email}` },
     { icon: Phone, label: p.phone, href: `tel:${p.phone.replace(/\s/g, '')}` },
     { icon: MessageCircle, label: 'WhatsApp', href: `https://wa.me/${p.whatsapp}` },
     { icon: Globe, label: 'LinkedIn', href: p.linkedin },
   ]
 
+  const cardClass =
+    'flex items-center gap-4 p-4 rounded-xl border border-slate-200 bg-white'
+
   return (
     <>
-      <PageHeader title={t.nav.contact} subtitle={L.subtitle} />
+      <PageHeader title={t.nav.contact} subtitle={c.title} />
 
       <section className="max-w-6xl mx-auto px-4 py-16 grid lg:grid-cols-3 gap-10">
         {/* Coordonnées */}
         <aside className="space-y-4">
-          <h2 className="text-xl font-bold text-marine-900">{L.infoTitle}</h2>
-          {infos.map(({ icon: Icon, label, href }) => (
-            <a
-              key={label}
-              href={href}
-              target={href.startsWith('http') ? '_blank' : undefined}
-              rel="noreferrer"
-              className="flex items-center gap-4 p-4 rounded-xl border border-slate-200 bg-white hover:border-sante-500 hover:shadow-md transition"
-            >
-              <span className="w-11 h-11 rounded-lg bg-sante-500/10 text-sante-600 flex items-center justify-center">
-                <Icon className="w-5 h-5" />
-              </span>
-              <span className="text-sm font-medium text-marine-900 break-all">{label}</span>
-            </a>
-          ))}
+          <p className="leading-relaxed text-slate-600">{c.text}</p>
+          <h2 className="pt-2 text-xl font-bold text-marine-900">{c.infoTitle}</h2>
+
+          {infos.map(({ icon: Icon, label, href }) => {
+            const inner = (
+              <>
+                <span className="w-11 h-11 shrink-0 rounded-lg bg-sante-500/10 text-sante-600 flex items-center justify-center">
+                  <Icon className="w-5 h-5" />
+                </span>
+                <span className="text-sm font-medium text-marine-900 break-all">{label}</span>
+              </>
+            )
+            return href ? (
+              <a
+                key={label}
+                href={href}
+                target={href.startsWith('http') ? '_blank' : undefined}
+                rel="noreferrer"
+                className={`${cardClass} hover:border-sante-500 hover:shadow-md transition`}
+              >
+                {inner}
+              </a>
+            ) : (
+              <div key={label} className={cardClass}>{inner}</div>
+            )
+          })}
+
+          <a
+            href={p.cv}
+            download
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-marine-800 text-marine-800 font-semibold hover:bg-marine-800 hover:text-white transition"
+          >
+            <Download className="w-4 h-4" /> {t.ctas.cv}
+          </a>
         </aside>
 
         {/* Formulaire */}
@@ -105,41 +106,34 @@ export default function Contact() {
         >
           <div className="grid sm:grid-cols-2 gap-5">
             <div>
-              <label htmlFor="name" className="block text-sm font-medium text-marine-900 mb-1">
-                {L.name}
-              </label>
+              <label htmlFor="name" className={labelClass}>{f.name}</label>
               <input id="name" name="name" type="text" required className={inputClass} />
             </div>
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-marine-900 mb-1">
-                {L.email}
-              </label>
+              <label htmlFor="organisation" className={labelClass}>{f.organisation}</label>
+              <input id="organisation" name="organisation" type="text" className={inputClass} />
+            </div>
+          </div>
+
+          <div className="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label htmlFor="email" className={labelClass}>{f.email}</label>
               <input id="email" name="email" type="email" required className={inputClass} />
+            </div>
+            <div>
+              <label htmlFor="subject" className={labelClass}>{f.subject}</label>
+              <input id="subject" name="subject" type="text" required className={inputClass} />
             </div>
           </div>
 
           <div>
-            <label htmlFor="subject" className="block text-sm font-medium text-marine-900 mb-1">
-              {L.subject}
-            </label>
-            <input id="subject" name="subject" type="text" required className={inputClass} />
-          </div>
-
-          <div>
-            <label htmlFor="message" className="block text-sm font-medium text-marine-900 mb-1">
-              {L.message}
-            </label>
+            <label htmlFor="message" className={labelClass}>{f.message}</label>
             <textarea id="message" name="message" rows="6" required className={inputClass} />
           </div>
 
-          {/* Champ piège anti-spam (invisible) */}
-          <input
-            type="text"
-            name="website"
-            tabIndex="-1"
-            autoComplete="off"
-            className="hidden"
-          />
+          {/* Champs cachés : anti-spam + objet de l'e-mail reçu */}
+          <input type="text" name="website" tabIndex="-1" autoComplete="off" className="hidden" />
+          <input type="hidden" name="_subject" value="Nouveau message depuis votre site web" />
 
           <button
             type="submit"
@@ -147,17 +141,17 @@ export default function Contact() {
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-sante-500 hover:bg-sante-600 disabled:opacity-60 text-white font-semibold transition"
           >
             <Send className="w-4 h-4" />
-            {status === 'sending' ? L.sending : L.send}
+            {status === 'sending' ? f.sending : f.send}
           </button>
 
           {status === 'success' && (
             <p className="flex items-start gap-2 p-4 rounded-lg bg-sante-500/10 text-sante-600 text-sm">
-              <CheckCircle2 className="w-5 h-5 shrink-0" /> {L.success}
+              <CheckCircle2 className="w-5 h-5 shrink-0" /> {f.success}
             </p>
           )}
           {status === 'error' && (
             <p className="flex items-start gap-2 p-4 rounded-lg bg-red-50 text-red-600 text-sm">
-              <AlertCircle className="w-5 h-5 shrink-0" /> {L.error}
+              <AlertCircle className="w-5 h-5 shrink-0" /> {f.error}
             </p>
           )}
         </form>

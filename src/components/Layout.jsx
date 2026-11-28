@@ -11,8 +11,10 @@ const routeKeys = {
   '/expertises': 'expertise',
   '/services': 'services',
   '/experiences': 'experience',
+  '/projets': 'projects',
   '/publications': 'publications',
-  '/actualites': 'blog',
+  '/formation': 'education',
+  '/collaborations': 'collaborations',
   '/galerie': 'gallery',
   '/contact': 'contact',
 }
@@ -21,16 +23,17 @@ function PageEffects() {
   const { pathname } = useLocation()
   const { t } = useLang()
 
-  // Remonter en haut à chaque changement de page
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [pathname])
 
-  // Titre de l'onglet
   useEffect(() => {
     const key = routeKeys[pathname]
-    const base = `${t.profile.name} | ${t.profile.title}`
-    document.title = key && key !== 'home' ? `${t.nav[key]} | ${t.profile.name}` : base
+    document.title =
+      key && key !== 'home' ? `${t.nav[key]} | ${t.profile.name}` : t.seo.title
+
+    const meta = document.querySelector('meta[name="description"]')
+    if (meta) meta.setAttribute('content', t.seo.description)
   }, [pathname, t])
 
   return null

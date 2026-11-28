@@ -9,8 +9,10 @@ const links = [
   { key: 'expertise', to: '/expertises' },
   { key: 'services', to: '/services' },
   { key: 'experience', to: '/experiences' },
+  { key: 'projects', to: '/projets' },
   { key: 'publications', to: '/publications' },
-  { key: 'blog', to: '/actualites' },
+  { key: 'education', to: '/formation' },
+  { key: 'collaborations', to: '/collaborations' },
   { key: 'gallery', to: '/galerie' },
   { key: 'contact', to: '/contact' },
 ]
@@ -20,19 +22,19 @@ export default function Navbar() {
   const { t, lang, setLang } = useLang()
 
   const linkClass = ({ isActive }) =>
-    `text-sm font-medium transition-colors ${
+    `text-[13px] font-medium transition-colors ${
       isActive ? 'text-sante-600' : 'text-marine-900 hover:text-sante-600'
     }`
 
   return (
     <header className="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-slate-200">
       <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-        <Link to="/" className="font-bold text-marine-900 text-lg">
+        <Link to="/" className="font-bold text-marine-900 text-base whitespace-nowrap">
           {t.profile.name}
         </Link>
 
         {/* Menu ordinateur */}
-        <nav className="hidden lg:flex items-center gap-6">
+        <nav className="hidden xl:flex items-center gap-4">
           {links.map((l) => (
             <NavLink key={l.key} to={l.to} end={l.to === '/'} className={linkClass}>
               {t.nav[l.key]}
@@ -40,7 +42,7 @@ export default function Navbar() {
           ))}
           <button
             onClick={() => setLang(lang === 'fr' ? 'en' : 'fr')}
-            className="ml-2 px-3 py-1 rounded-full border border-marine-800 text-marine-800 text-xs font-semibold hover:bg-marine-800 hover:text-white transition"
+            className="ml-1 px-3 py-1 rounded-full border border-marine-800 text-marine-800 text-xs font-semibold hover:bg-marine-800 hover:text-white transition"
           >
             {lang === 'fr' ? 'EN' : 'FR'}
           </button>
@@ -48,7 +50,7 @@ export default function Navbar() {
 
         {/* Bouton mobile */}
         <button
-          className="lg:hidden p-2 text-marine-900"
+          className="xl:hidden p-2 text-marine-900"
           onClick={() => setOpen(!open)}
           aria-label="Menu"
         >
@@ -58,7 +60,7 @@ export default function Navbar() {
 
       {/* Menu mobile */}
       {open && (
-        <nav className="lg:hidden bg-white border-t border-slate-200 px-4 py-4 flex flex-col gap-4">
+        <nav className="xl:hidden bg-white border-t border-slate-200 px-4 py-4 flex flex-col gap-4">
           {links.map((l) => (
             <NavLink
               key={l.key}
