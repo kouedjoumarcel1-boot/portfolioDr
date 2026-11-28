@@ -155,12 +155,10 @@ export const content = {
       partners: ["OMS", "Parlement", "GIZ", "USAID", "CDC", "Fonds mondial", "Banque mondiale", "Nkafu Policy Institute"],
     },
     gallery: [
-      { src: "https://placeh", caption: "Conférence" },
-      { src: "https://placehold.co/600x800/23805a/ffffff?text=Mission+terrain", caption: "Mission de terrain" },
-      { src: "https://placehold.co/800x600/1b4378/ffffff?text=Atelier", caption: "Atelier de formation" },
-      { src: "https://placehold.co/800x600/2e9e6b/ffffff?text=Reunion", caption: "Réunion de travail avec des partenaires" },
-      { src: "https://placehold.co/600x800/0b1f3a/ffffff?text=Seminaire", caption: "Séminaire" },
-      { src: "https://placehold.co/800x600/12305a/ffffff?text=Remise", caption: "Remise de certificats" },
+      { src: "https://placehold.co/600x800/23805a/ffffff?text=conferences", caption: "Conférences" },
+      { src: "https://placehold.co/600x800/23805a/ffffff?text=Missions+terrain", caption: "Missions de terrain" },
+      { src: "https://placehold.co/800x600/2e9e6b/ffffff?text=Reunions", caption: "Réunions de travail avec des partenaires" },
+      { src: "https://placehold.co/600x800/0b1f3a/ffffff?text=Seminaires", caption: "Séminaires" },
     ],
     contact: {
       title: "Discutons sur une collaboration technique ou scientifique",
@@ -330,12 +328,10 @@ export const content = {
       partners: ["WHO", "Parliament", "GIZ", "USAID", "CDC", "Global Fund", "World Bank", "Nkafu Policy Institute"],
     },
     gallery: [
-      { src: "https://placehold.co/800x600/12305a/ffffff?text=Conference", caption: "Conference" },
-      { src: "https://placehold.co/600x800/23805a/ffffff?text=Field+mission", caption: "Field mission" },
-      { src: "https://placehold.co/800x600/1b4378/ffffff?text=Workshop", caption: "Training workshop" },
-      { src: "https://placehold.co/800x600/2e9e6b/ffffff?text=Meeting", caption: "Working meeting with partners" },
-      { src: "https://placehold.co/600x800/0b1f3a/ffffff?text=Seminar", caption: "Seminar" },
-      { src: "https://placehold.co/800x600/12305a/ffffff?text=Ceremony", caption: "Certificate ceremony" },
+      { src: "https://placehold.co/800x600/12305a/ffffff?text=Conferences", caption: "Conferences" },
+      { src: "https://placehold.co/600x800/23805a/ffffff?text=Fields+mission", caption: "Fields mission" },
+      { src: "https://placehold.co/800x600/2e9e6b/ffffff?text=Meetings", caption: "Working meeting with partners" },
+      { src: "https://placehold.co/600x800/0b1f3a/ffffff?text=Seminars", caption: "Seminars" },
     ],
     contact: {
       title: "Discuss technical or scientific collaboration",
