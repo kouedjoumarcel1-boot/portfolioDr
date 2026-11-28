@@ -39,7 +39,7 @@ export const content = {
     },
     stats: [
       { value: "10+", label: "Années d’appui-conseil et de renforcement des capacités" },
-      { value: "5+", label: "Années en financement de la santé et information sanitaire" },
+      { value: "9+", label: "Années en financement de la santé et information sanitaire" },
       { value: "14", label: "Publications, rapports et travaux recensés" },
       { value: "390+", label: "Professionnels formés avec mon appui aux outils OMS et à la CIM-11" },
     ],
