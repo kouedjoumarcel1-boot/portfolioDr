@@ -51,7 +51,7 @@ export default function Home() {
             <img
               src={p.photo}
               alt={p.name}
-              className="w-72 md:w-96 rounded-2xl shadow-2xl border-4 border-white/10 object-cover"
+              className="w-100 md:w-136 rounded-2xl shadow-2xl border-2 border-white/10 object-cover"
             />
           </Reveal>
         </div>
