@@ -35,7 +35,7 @@ export const content = {
       phone: "+237 675 81 12 44",
       whatsapp: "237675811244",
       linkedin: "https://www.linkedin.com/in/modeste-gatcho-ngouze-5b729b63",
-      cv: "/public/CV_Gatcho_Ngouze_Modeste_Nov_2026.pdf",
+      cv: "/CV_Gatcho_Ngouze_Modeste_Nov_2026_comp.pdf",
     },
     ctas: {
       services: "Découvrir mes services",
@@ -209,7 +209,7 @@ export const content = {
       phone: "+237 675 81 12 44",
       whatsapp: "237675811244",
       linkedin: "https://www.linkedin.com/in/modeste-gatcho-ngouze-5b729b63",
-      cv: "/public/CV_Gatcho_Ngouze_Modeste_Nov_2026.pdf",
+      cv: "/public/CV_Gatcho_Ngouze_Modeste_Nov_2026_comp.pdf",
     },
     ctas: {
       services: "Explore my services",
