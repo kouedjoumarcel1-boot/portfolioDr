@@ -3,6 +3,29 @@ const pillarImages = [
   "/images/image_expertise2.png",
   "/images/image_expertise3.png",
 ]
+
+const galleryImages = {
+  conferences: [
+    "/images/galerie/conferences/1146.jpg",
+    "/images/galerie/conferences/1147.jpg",
+    "/images/galerie/conferences/1158.jpg",
+  ],
+  reunions: [
+    "/images/galerie/reunions/cattf2026_1.jpg",
+    "/images/galerie/reunions/cattf2026_2.jpg",
+    "/images/galerie/reunions/cattf2026_3.jpg",
+  ],
+  seminaires: [
+    "/images/galerie/seminaires/seminaire1.jpg",
+    "/images/galerie/seminaires/seminaire2.jpg",
+    "/images/galerie/seminaires/seminaire0.jpg",
+  ],
+  missions: [
+    "/images/galerie/missions/DSC_1.JPG",
+    "/images/galerie/missions/DSC_2.JPG",
+    "/images/galerie/missions/DSC_3.JPG",
+  ],
+}
 export const content = {
   fr: {
     nav: {
@@ -154,29 +177,76 @@ export const content = {
       text: "Mes expériences au Cameroun m’ont amené à travailler avec les administrations nationales et les partenaires techniques sur le financement de la santé, la production de données et le renforcement des capacités. À l’OMS, j’ai collaboré avec les ministères concernés, le Parlement, la GIZ, USAID, CDC et le Fonds mondial. J’ai également contribué à la mobilisation d’un appui de la Banque mondiale pour la riposte à la COVID-19. Depuis juillet 2025, mon activité indépendante comprend un appui-conseil, notamment en lien avec le Nkafu Policy Institute. À l’OMS, j’ai coordonné le secrétariat du groupe de résultats 2.1 du système des Nations Unies (santé et éducation).",
       partners: ["OMS", "Parlement", "GIZ", "USAID", "CDC", "Fonds mondial", "Banque mondiale", "Nkafu Policy Institute"],
     },
-    gallery: [
-      { src: "https://placehold.co/600x800/23805a/ffffff?text=conferences", caption: "Conférences" },
-      { src: "https://placehold.co/600x800/23805a/ffffff?text=Missions+terrain", caption: "Missions de terrain" },
-      { src: "https://placehold.co/800x600/2e9e6b/ffffff?text=Reunions", caption: "Réunions de travail avec des partenaires" },
-      { src: "https://placehold.co/600x800/0b1f3a/ffffff?text=Seminaires", caption: "Séminaires" },
-    ],
-    contact: {
-      title: "Discutons sur une collaboration technique ou scientifique",
-      text: "Vous souhaitez échanger sur une mission d’appui technique en économie de la santé, financement de la santé ou renforcement des systèmes de santé ? Contactez-moi pour présenter votre besoin et discuter des modalités de collaboration.",
-      infoTitle: "Coordonnées",
-      form: {
-        name: "Nom",
-        organisation: "Organisation",
-        email: "Adresse électronique",
-        subject: "Objet",
-        message: "Message",
-        send: "Envoyer un message",
-        sending: "Envoi en cours…",
-        success: "Merci ! Votre message a bien été envoyé. Je vous répondrai rapidement.",
-        error: "Une erreur est survenue. Veuillez réessayer ou me contacter directement par e-mail.",
-      },
+    gallery: {
+      subtitle: "Retrouvez en images les conférences, réunions, séminaires et missions de terrain.",
+      open: "Voir les photos",
+      photos: "photos",
+      back: "Retour à la galerie",
+      notFound: "Cette rubrique n’existe pas.",
+      categories: [
+        {
+          slug: "conferences",
+          title: "Conférences",
+          description: "Interventions et participations à des conférences.",
+          cover: galleryImages.conferences[0],
+          items: [
+            { src: galleryImages.conferences[0], title: "International Conference on Public Health In Africa", meta: "Lieu · 2026" },
+            { src: galleryImages.conferences[1], title: "International Conference on Public Health In Africa", meta: "Lieu · 2026" },
+            { src: galleryImages.conferences[2], title: "International Conference on Public Health In Africa", meta: "Lieu · 2026" },
+          ],
+        },
+        {
+          slug: "reunions",
+          title: "Réunions",
+          description: "Réunions de travail avec les institutions et les partenaires.",
+          cover: galleryImages.reunions[0],
+          items: [
+            { src: galleryImages.reunions[0], title: "Central Africa Think Tank Forum", meta: "Lieu · 2026" },
+            { src: galleryImages.reunions[1], title: "Central Africa Think Tank Forum", meta: "Lieu · 2026" },
+            { src: galleryImages.reunions[2], title: "Central Africa Think Tank Forum", meta: "Lieu · 2026" },
+          ],
+        },
+        {
+          slug: "seminaires",
+          title: "Séminaires",
+          description: "Séminaires, ateliers et sessions de formation.",
+          cover: galleryImages.seminaires[0],
+          items: [
+            { src: galleryImages.seminaires[0], title: "Atelier Rehabilitation Novembre 2023 Addis Abeba", meta: "Addis Abeba · 2023" },
+            { src: galleryImages.seminaires[1], title: "Atelier Rehabilitation Novembre 2023 Addis Abeba", meta: "Addis Abeba · 2023" },
+            { src: galleryImages.seminaires[2], title: "Atelier Rehabilitation Novembre 2023 Addis Abeba", meta: "Addis Abeba · 2023" },
+          ],
+        },
+        {
+          slug: "missions",
+          title: "Missions sur le terrain",
+          description: "Missions et visites de terrain.",
+          cover: galleryImages.missions[0],
+          items: [
+            { src: galleryImages.missions[0], title: "Presentation Comptes Sante", meta: "Lieu · 2023" },
+            { src: galleryImages.missions[1], title: "Presentation Comptes Sante", meta: "Lieu · 2023" },
+            { src: galleryImages.missions[2], title: "Presentation Comptes Sante", meta: "Lieu · 2023" },
+          ],
+        },
+      ],
     },
-  },
+        contact: {
+          title: "Discutons sur une collaboration technique ou scientifique",
+          text: "Vous souhaitez échanger sur une mission d’appui technique en économie de la santé, financement de la santé ou renforcement des systèmes de santé ? Contactez-moi pour présenter votre besoin et discuter des modalités de collaboration.",
+          infoTitle: "Coordonnées",
+          form: {
+            name: "Nom",
+            organisation: "Organisation",
+            email: "Adresse électronique",
+            subject: "Objet",
+            message: "Message",
+            send: "Envoyer un message",
+            sending: "Envoi en cours…",
+            success: "Merci ! Votre message a bien été envoyé. Je vous répondrai rapidement.",
+            error: "Une erreur est survenue. Veuillez réessayer ou me contacter directement par e-mail.",
+          },
+        },
+      },
 
   en: {
     nav: {
@@ -327,12 +397,59 @@ export const content = {
       text: "My experience in Cameroon has involved working with national administrations and technical partners on health financing, evidence generation and capacity development. At WHO, I collaborated with the relevant ministries, Parliament, GIZ, USAID, CDC and the Global Fund. I also contributed to mobilising World Bank support for the COVID-19 response. Since July 2025, my independent practice has included advisory support, including in connection with the Nkafu Policy Institute. At WHO, I coordinated the UN system Results Group 2.1 secretariat (health and education).",
       partners: ["WHO", "Parliament", "GIZ", "USAID", "CDC", "Global Fund", "World Bank", "Nkafu Policy Institute"],
     },
-    gallery: [
-      { src: "https://placehold.co/800x600/12305a/ffffff?text=Conferences", caption: "Conferences" },
-      { src: "https://placehold.co/600x800/23805a/ffffff?text=Fields+mission", caption: "Fields mission" },
-      { src: "https://placehold.co/800x600/2e9e6b/ffffff?text=Meetings", caption: "Working meeting with partners" },
-      { src: "https://placehold.co/600x800/0b1f3a/ffffff?text=Seminars", caption: "Seminars" },
-    ],
+    gallery: {
+      subtitle: "Browse conferences, meetings, seminars and field missions in pictures.",
+      open: "View photos",
+      photos: "photos",
+      back: "Back to gallery",
+      notFound: "This category does not exist.",
+      categories: [
+        {
+          slug: "conferences",
+          title: "Conferences",
+          description: "Presentations and participation in conferences.",
+          cover: galleryImages.conferences[0],
+          items: [
+            { src: galleryImages.conferences[0], title: "International Conference on Public Health In Africa", meta: "Place · 2026" },
+            { src: galleryImages.conferences[1], title: "International Conference on Public Health In Africa", meta: "Place · 2026" },
+            { src: galleryImages.conferences[2], title: "International Conference on Public Health In Africa", meta: "Place · 2026" },
+          ],
+        },
+        {
+          slug: "reunions",
+          title: "Meetings",
+          description: "Working meetings with institutions and partners.",
+          cover: galleryImages.reunions[0],
+          items: [
+            { src: galleryImages.reunions[0], title: "Central Africa Think Tank Forum", meta: "Place · 2026" },
+            { src: galleryImages.reunions[1], title: "Central Africa Think Tank Forum", meta: "Place · 2026" },
+            { src: galleryImages.reunions[2], title: "Central Africa Think Tank Forum", meta: "Place · 2026" },
+          ],
+        },
+        {
+          slug: "seminaires",
+          title: "Seminars",
+          description: "Seminars, workshops and training sessions.",
+          cover: galleryImages.seminaires[0],
+          items: [
+            { src: galleryImages.seminaires[0], title: "Atelier Rehabilitation Novembre 2023 Addis Ababa", meta: "Addis Ababa · 2023" },
+            { src: galleryImages.seminaires[1], title: "Atelier Rehabilitation Novembre 2023 Addis Ababa", meta: "Addis Ababa · 2023" },
+            { src: galleryImages.seminaires[2], title: "Atelier Rehabilitation Novembre 2023 Addis Ababa", meta: "Addis Ababa · 2023" },
+          ],
+        },
+        {
+          slug: "missions",
+          title: "Field missions",
+          description: "Field missions and visits.",
+          cover: galleryImages.missions[0],
+          items: [
+            { src: galleryImages.missions[0], title: "Presentation Comptes Sante", meta: "Place · 2023" },
+            { src: galleryImages.missions[1], title: "Presentation Comptes Sante", meta: "Place · 2023" },
+            { src: galleryImages.missions[2], title: "Presentation Comptes Sante", meta: "Place · 2023" },
+          ],
+        },
+      ],
+    },
     contact: {
       title: "Discuss technical or scientific collaboration",
       text: "Would you like to discuss a technical assistance assignment in health economics, health financing or health systems strengthening? Contact me to share your needs and discuss possible ways of working together.",

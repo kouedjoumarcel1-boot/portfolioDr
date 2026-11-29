@@ -28,7 +28,7 @@ function PageEffects() {
   }, [pathname])
 
   useEffect(() => {
-    const key = routeKeys[pathname]
+    const key = routeKeys['/' + pathname.split('/')[1]]
     document.title =
       key && key !== 'home' ? `${t.nav[key]} | ${t.profile.name}` : t.seo.title
 

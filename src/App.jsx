@@ -11,6 +11,7 @@ import Education from './pages/Education'
 import Collaborations from './pages/Collaborations'
 import Contact from './pages/Contact'
 import Gallery from './pages/Gallery'
+import GalleryCategory from './pages/GalleryCategory'
 
 export default function App() {
   return (
@@ -27,6 +28,7 @@ export default function App() {
         <Route path="/collaborations" element={<Collaborations />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/galerie" element={<Gallery />} />
+        <Route path="/galerie/:slug" element={<GalleryCategory />} />
       </Route>
     </Routes>
   )
