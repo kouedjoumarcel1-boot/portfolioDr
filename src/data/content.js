@@ -57,7 +57,7 @@ export const content = {
       email: "gatcho.modeste@yahoo.fr",
       phone: "+237 675 81 12 44",
       whatsapp: "237675811244",
-      linkedin: "https://www.linkedin.com/in/modeste-gatcho-ngouze-5b729b63",
+      linkedin: "https://www.linkedin.com/in/dr-modeste-gatcho-ngouze-5b729b63",
       cv: "/CV_Gatcho_Ngouze_Modeste_Nov_2026_comp.pdf",
     },
     ctas: {
